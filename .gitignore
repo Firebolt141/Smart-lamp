@@ -1,0 +1,12 @@
+# Allow only what is listed: this folder also holds keys, captures and screenshots.
+/*
+!/.gitignore
+!/README.md
+!/secrets.example.properties
+!/app/
+!/capture.py
+!/decode.py
+/app/build/
+/app/debug.keystore
+/app/test/lib/
+__pycache__/

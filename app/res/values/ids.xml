@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="device_id" type="id"/>
+    <item name="ring_id" type="id"/>
+    <item name="app_key" type="id"/>
+    <item name="app_secret" type="id"/>
+</resources>

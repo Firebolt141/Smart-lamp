@@ -129,27 +129,27 @@ public class MainActivity extends Activity {
         LinearLayout together = ui.card(root);
         together.addView(ui.heading("Together", 15));
         LinearLayout power = new LinearLayout(this);
-        power.addView(ui.button("Both on", false, v -> setBoth(true)), side(0, 6));
-        power.addView(ui.button("Both off", false, v -> setBoth(false)), side(6, 0));
+        power.addView(ui.button("On", false, v -> setBoth(true)), side(0, 6));
+        power.addView(ui.button("Off", false, v -> setBoth(false)), side(6, 0));
         together.addView(power, ui.margins(ViewGroup.LayoutParams.WRAP_CONTENT, 10));
         LinearLayout looks = new LinearLayout(this);
-        looks.addView(ui.button("Both warm", false, v -> setBothLook(0, LampState.WARMEST_K)),
+        looks.addView(ui.button("Warm", false, v -> setBothLook(0, LampState.WARMEST_K)),
                 side(0, 6));
-        looks.addView(ui.button("Both neutral", false, v -> setBothLook(0, 4600)), side(6, 0));
+        looks.addView(ui.button("Neutral", false, v -> setBothLook(0, 4600)), side(6, 0));
         together.addView(looks, ui.margins(ViewGroup.LayoutParams.WRAP_CONTENT, 8));
         LinearLayout levels = new LinearLayout(this);
-        levels.addView(ui.button("Both 10%", false, v -> setBothLook(10, 0)), side(0, 6));
-        levels.addView(ui.button("Both 100%", false, v -> setBothLook(100, 0)), side(6, 0));
+        levels.addView(ui.button("10%", false, v -> setBothLook(10, 0)), side(0, 6));
+        levels.addView(ui.button("100%", false, v -> setBothLook(100, 0)), side(6, 0));
         together.addView(levels, ui.margins(ViewGroup.LayoutParams.WRAP_CONTENT, 8));
         TextView match = ui.text("Same colour temperature", 13, Ui.MUTED);
         match.setPadding(0, ui.dp(14), 0, 0);
         together.addView(match);
         LinearLayout colours = new LinearLayout(this);
-        colours.addView(ui.button("Tapo like ceiling", false, v -> {
+        colours.addView(ui.button("Tapo Like Ceiling", false, v -> {
             bulb.setKelvin(ceiling.kelvin());
             renderAll();
         }), side(0, 6));
-        colours.addView(ui.button("Ceiling like Tapo", false, v -> {
+        colours.addView(ui.button("Ceiling Like Tapo", false, v -> {
             ceiling.setKelvin(bulb.kelvin());
             renderAll();
         }), side(6, 0));

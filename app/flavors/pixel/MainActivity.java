@@ -132,6 +132,15 @@ public class MainActivity extends Activity {
         power.addView(ui.button("Both on", false, v -> setBoth(true)), side(0, 6));
         power.addView(ui.button("Both off", false, v -> setBoth(false)), side(6, 0));
         together.addView(power, ui.margins(ViewGroup.LayoutParams.WRAP_CONTENT, 10));
+        LinearLayout looks = new LinearLayout(this);
+        looks.addView(ui.button("Both warm", false, v -> setBothLook(0, LampState.WARMEST_K)),
+                side(0, 6));
+        looks.addView(ui.button("Both neutral", false, v -> setBothLook(0, 4600)), side(6, 0));
+        together.addView(looks, ui.margins(ViewGroup.LayoutParams.WRAP_CONTENT, 8));
+        LinearLayout levels = new LinearLayout(this);
+        levels.addView(ui.button("Both 10%", false, v -> setBothLook(10, 0)), side(0, 6));
+        levels.addView(ui.button("Both 100%", false, v -> setBothLook(100, 0)), side(6, 0));
+        together.addView(levels, ui.margins(ViewGroup.LayoutParams.WRAP_CONTENT, 8));
         TextView match = ui.text("Same colour temperature", 13, Ui.MUTED);
         match.setPadding(0, ui.dp(14), 0, 0);
         together.addView(match);
@@ -186,6 +195,15 @@ public class MainActivity extends Activity {
     private void setBoth(boolean on) {
         ceiling.setPower(on);
         bulb.setPower(on);
+        renderAll();
+    }
+
+    /** Gives both lights the same brightness and/or colour temperature (0 leaves it alone). */
+    private void setBothLook(int percent, int kelvin) {
+        for (Light light : new Light[] {ceiling, bulb}) {
+            if (percent > 0) light.setBrightness(percent);
+            if (kelvin > 0) light.setKelvin(kelvin);
+        }
         renderAll();
     }
 

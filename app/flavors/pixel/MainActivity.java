@@ -108,7 +108,7 @@ public class MainActivity extends Activity {
             public String note() { return radio.ready() ? radio.problem : "Turn Bluetooth on"; }
         };
         bulb = new Light() {
-            public String name() { return "Tapo bulb"; }
+            public String name() { return "Shota light"; }
             public int icon() { return R.drawable.ic_pendant; }
             public boolean isOn() { return tapo.on; }
             public int brightness() { return tapo.brightness; }
@@ -138,18 +138,19 @@ public class MainActivity extends Activity {
         looks.addView(ui.button("Neutral", false, v -> setBothLook(0, 4600)), side(6, 0));
         together.addView(looks, ui.margins(ViewGroup.LayoutParams.WRAP_CONTENT, 8));
         LinearLayout levels = new LinearLayout(this);
-        levels.addView(ui.button("10%", false, v -> setBothLook(10, 0)), side(0, 6));
-        levels.addView(ui.button("100%", false, v -> setBothLook(100, 0)), side(6, 0));
+        levels.addView(ui.button("10%", false, v -> setBothLook(10, 0)), side(0, 4));
+        levels.addView(ui.button("50%", false, v -> setBothLook(50, 0)), side(4, 4));
+        levels.addView(ui.button("100%", false, v -> setBothLook(100, 0)), side(4, 0));
         together.addView(levels, ui.margins(ViewGroup.LayoutParams.WRAP_CONTENT, 8));
         TextView match = ui.text("Same colour temperature", 13, Ui.MUTED);
         match.setPadding(0, ui.dp(14), 0, 0);
         together.addView(match);
         LinearLayout colours = new LinearLayout(this);
-        colours.addView(ui.button("Tapo Like Asuka", false, v -> {
+        colours.addView(ui.button("Shota Like Asuka", false, v -> {
             bulb.setKelvin(ceiling.kelvin());
             renderAll();
         }), side(0, 6));
-        colours.addView(ui.button("Asuka Like Tapo", false, v -> {
+        colours.addView(ui.button("Asuka Like Shota", false, v -> {
             ceiling.setKelvin(bulb.kelvin());
             renderAll();
         }), side(6, 0));
@@ -220,7 +221,7 @@ public class MainActivity extends Activity {
             status.setText("Asuka light: " + problem);
             status.setTextColor(Ui.ACCENT);
         } else if (bulbNote != null && !bulbNote.isEmpty()) {
-            status.setText("Tapo: " + bulbNote);
+            status.setText("Shota light: " + bulbNote);
             status.setTextColor(Ui.ACCENT);
         } else {
             status.setText(connected ? "● Google Assistant ready" : link);

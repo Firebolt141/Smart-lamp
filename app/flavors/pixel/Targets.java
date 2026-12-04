@@ -10,7 +10,7 @@ import java.util.Map;
 /** Which lights this build controls: a Bluetooth ceiling light and a Tapo bulb. */
 final class Targets {
     static final String FIRST_LABEL = "Asuka light Device ID";
-    static final String SECOND_LABEL = "Tapo Device ID (optional)";
+    static final String SECOND_LABEL = "Shota light Device ID (optional)";
 
     private Targets() { }
 
@@ -54,7 +54,7 @@ final class Targets {
         }), ui.margins(android.view.ViewGroup.LayoutParams.WRAP_CONTENT, 12));
 
         LinearLayout card = ui.card(root);
-        card.addView(ui.heading("Tapo bulb (on your network)", 16));
+        card.addView(ui.heading("Shota light (Tapo bulb)", 16));
         card.addView(ui.text("Your TP-Link login is kept on this phone only.", 13, Ui.MUTED));
         android.widget.EditText host = screen.field(card, R.id.tapo_host, "Bulb IP address",
                 prefs.getString("tapoHost", Defaults.TAPO_IP), false);

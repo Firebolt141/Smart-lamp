@@ -9,7 +9,7 @@ import java.util.Map;
 
 /** Which lights this build controls: a Bluetooth ceiling light and a Tapo bulb. */
 final class Targets {
-    static final String FIRST_LABEL = "Ceiling light Device ID";
+    static final String FIRST_LABEL = "Asuka light Device ID";
     static final String SECOND_LABEL = "Tapo Device ID (optional)";
 
     private Targets() { }
@@ -28,7 +28,7 @@ final class Targets {
     static void addSettings(SettingsActivity screen, Ui ui, LinearLayout root,
             SharedPreferences prefs) {
         LinearLayout range = ui.card(root);
-        range.addView(ui.heading("Ceiling light colours", 16));
+        range.addView(ui.heading("Asuka light colours", 16));
         range.addView(ui.text("The warmest and coolest white it can make, in kelvin. Check the box"
                 + " or the product page. This makes the same number look the same on both lights.",
                 13, Ui.MUTED));

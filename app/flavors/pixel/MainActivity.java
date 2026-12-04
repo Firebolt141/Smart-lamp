@@ -94,7 +94,7 @@ public class MainActivity extends Activity {
 
         ceiling = new Light() {
             final LampState lamp = radio.state;
-            public String name() { return "Ceiling light"; }
+            public String name() { return "Asuka light"; }
             public int icon() { return R.drawable.ic_ceiling; }
             public boolean isOn() { return lamp.isOn(); }
             public int brightness() { return lamp.brightness(); }
@@ -145,11 +145,11 @@ public class MainActivity extends Activity {
         match.setPadding(0, ui.dp(14), 0, 0);
         together.addView(match);
         LinearLayout colours = new LinearLayout(this);
-        colours.addView(ui.button("Tapo Like Ceiling", false, v -> {
+        colours.addView(ui.button("Tapo Like Asuka", false, v -> {
             bulb.setKelvin(ceiling.kelvin());
             renderAll();
         }), side(0, 6));
-        colours.addView(ui.button("Ceiling Like Tapo", false, v -> {
+        colours.addView(ui.button("Asuka Like Tapo", false, v -> {
             ceiling.setKelvin(bulb.kelvin());
             renderAll();
         }), side(6, 0));
@@ -217,7 +217,7 @@ public class MainActivity extends Activity {
         String link = BridgeService.status;
         boolean connected = link.startsWith("Connected");
         if (problem != null) {
-            status.setText("Ceiling: " + problem);
+            status.setText("Asuka light: " + problem);
             status.setTextColor(Ui.ACCENT);
         } else if (bulbNote != null && !bulbNote.isEmpty()) {
             status.setText("Tapo: " + bulbNote);

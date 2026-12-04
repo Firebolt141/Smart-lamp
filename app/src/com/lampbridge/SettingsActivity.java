@@ -57,9 +57,9 @@ public class SettingsActivity extends Activity {
         status = ui.text("", 13, Ui.MUTED);
         google.addView(status);
         error = ui.text("", 13, Ui.ACCENT);
-        EditText deviceId = field(google, R.id.device_id, "Main light Device ID",
+        EditText deviceId = field(google, R.id.device_id, Targets.FIRST_LABEL,
                 prefs.getString("deviceId", ""), false);
-        EditText ringId = field(google, R.id.ring_id, "Ring light Device ID (optional)",
+        EditText ringId = field(google, R.id.ring_id, Targets.SECOND_LABEL,
                 prefs.getString("ringId", ""), false);
         EditText appKey = field(google, R.id.app_key, "App Key", prefs.getString("appKey", ""), true);
         EditText appSecret = field(google, R.id.app_secret, "App Secret", prefs.getString("appSecret", ""), true);
@@ -92,6 +92,8 @@ public class SettingsActivity extends Activity {
             stopService(new Intent(this, BridgeService.class));
         }), ui.margins(ViewGroup.LayoutParams.WRAP_CONTENT, 10));
 
+        Targets.addSettings(this, ui, root, prefs);
+
         LinearLayout phone = ui.card(root);
         phone.addView(ui.heading("This phone", 16));
         phone.addView(ui.text("Keep it near the light, with Bluetooth and internet on.",
@@ -119,11 +121,11 @@ public class SettingsActivity extends Activity {
                 Uri.parse("package:" + getPackageName())));
     }
 
-    private static String value(EditText field) {
+    static String value(EditText field) {
         return field.getText().toString().trim();
     }
 
-    private EditText field(LinearLayout parent, int id, String label, String current, boolean secret) {
+    EditText field(LinearLayout parent, int id, String label, String current, boolean secret) {
         TextView caption = ui.text(label, 12.5f, Ui.MUTED);
         caption.setPadding(0, ui.dp(14), 0, ui.dp(6));
         caption.setLabelFor(id);

@@ -14,12 +14,18 @@ public final class Lamp {
     public static final int RING_ON = 0x12, RING_OFF = 0x13;
 
     /* Identity recorded from this phone, which the lamp already accepts. */
-    private static final byte[] ID_V3 = hex("865da236");
+    private static byte[] idV3 = hex("865da236");
     /* 0 is the "Living room" group, the one that controls this light. 1 is the "Lamp" entry. */
     public static int groupIndex = 0;
 
     private static final byte[] XBOXES_SALT2 = hex(
         "e0323a0a4906245cc2d3ac629195e479e7c8376d8dd54ea96c56f4ea657aae08");
+
+    /** Sets which light is addressed: its 4-byte id as 8 hex digits, and its group number. */
+    public static void configure(String idHex, int index) {
+        if (idHex != null && idHex.length() == 8) idV3 = hex(idHex);
+        groupIndex = index;
+    }
 
     public static byte[] v3(int cmd, int cold, int warm, int tx, int seed) throws Exception {
         byte[] raw = new byte[31];
@@ -27,7 +33,7 @@ public final class Lamp {
         raw[10] = (byte) tx;
         raw[11] = 0x00;
         raw[12] = 0x01;
-        put(raw, 13, ID_V3);
+        put(raw, 13, idV3);
         raw[17] = (byte) groupIndex;
         raw[18] = (byte) cmd;
         raw[22] = (byte) cold;
@@ -59,7 +65,7 @@ public final class Lamp {
         byte[] body = new byte[24];
         put(body, 0, hex("aa9843af0b464646"));
         body[8] = (byte) cmd;
-        body[9] = (byte) 0x86;
+        body[9] = idV3[0];
         body[10] = (byte) (0x50 | groupIndex);
         body[11] = (byte) cold;
         body[12] = (byte) warm;

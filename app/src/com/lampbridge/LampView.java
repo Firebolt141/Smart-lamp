@@ -21,9 +21,15 @@ public class LampView extends View {
     private float glow, ringGlow, level = 1f, warmth = 4600;
     private ValueAnimator animator;
     private boolean drawnOnce;
+    private boolean ringVisible = true;
 
     public LampView(Context context) {
         super(context);
+    }
+
+    public void setRingVisible(boolean visible) {
+        ringVisible = visible;
+        invalidate();
     }
 
     public void show(boolean on, boolean ringOn, int brightness, int kelvin) {
@@ -89,6 +95,7 @@ public class LampView extends View {
         paint.setColor(disc);
         canvas.drawCircle(cx, cy, size * 0.52f, paint);
 
+        if (!ringVisible) return;
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeWidth(size * 0.055f);
         paint.setColor(mix(UNLIT, Ui.ACCENT, ringGlow));

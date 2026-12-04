@@ -162,14 +162,11 @@ public class BridgeService extends Service {
         Thread me = Thread.currentThread();
         SharedPreferences prefs = settings(this);
         String appKey = prefs.getString("appKey", "");
-        String deviceId = prefs.getString("deviceId", "");
-        String ringId = prefs.getString("ringId", "");
-        Radio radio = Radio.get(this);
-        Sinric sinric = new Sinric(prefs.getString("appSecret", ""), deviceId, ringId, radio.state);
-        sinric.ready = radio::ready;
+        Map<String, Sinric.Target> targets = Targets.build(this, prefs);
+        Sinric sinric = new Sinric(prefs.getString("appSecret", ""), targets);
         Map<String, String> headers = new LinkedHashMap<>();
         headers.put("appkey", appKey);
-        headers.put("deviceids", ringId.isEmpty() ? deviceId : deviceId + ";" + ringId);
+        headers.put("deviceids", String.join(";", targets.keySet()));
         headers.put("platform", "Android");
         headers.put("SDKVersion", "1.0.0");
         headers.put("mac", "00:00:00:00:00:00");

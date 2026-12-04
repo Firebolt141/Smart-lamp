@@ -74,10 +74,14 @@ public final class Radio {
     private Radio(Context context) {
         this.context = context;
         prefs = context.getSharedPreferences("lamp", Context.MODE_PRIVATE);
+        Lamp.configure(Defaults.LAMP_ID, Defaults.LAMP_INDEX.isEmpty() ? 0
+                : Integer.parseInt(Defaults.LAMP_INDEX));
         state = new LampState(this::send);
         state.restore(prefs.getBoolean("on", false), prefs.getInt("brightness", 100),
                 prefs.getInt("kelvin", 4600));
         state.restoreRing(prefs.getBoolean("ring", false));
+        state.configureMixing("accurate".equals(Defaults.MIXING),
+                prefs.getInt("warmK", LampState.WARMEST_K), prefs.getInt("coolK", LampState.COOLEST_K));
         /* Keeps the processor up only while a command is being sent. */
         awake = context.getSystemService(PowerManager.class)
                 .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "LampBridge:send");
@@ -281,8 +285,11 @@ public final class Radio {
         if (frame == null) return builder.build();
         int tx = prefs.getInt("tx", 100) % 255 + 1;
         prefs.edit().putInt("tx", tx).apply();
-        /* On this lamp the first channel drives the warm LEDs and the second the cool. */
-        byte[] packet = Lamp.v3(frame[0], frame[2], frame[1], tx, random.nextInt(0xffff));
+        /* Which channel drives which LEDs depends on the lamp: usually warm first, then cool. */
+        boolean coolFirst = !Defaults.SWAP_CHANNELS.isEmpty();
+        byte[] packet = coolFirst
+                ? Lamp.v3(frame[0], frame[1], frame[2], tx, random.nextInt(0xffff))
+                : Lamp.v3(frame[0], frame[2], frame[1], tx, random.nextInt(0xffff));
         /* The payload travels as a list of thirteen 16-bit service UUIDs. */
         for (int i = 0; i < packet.length; i += 2) {
             int uuid = (packet[i] & 0xff) | (packet[i + 1] & 0xff) << 8;

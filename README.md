@@ -6,12 +6,20 @@ LampSmart Pro app. An Android phone near the light is the bridge; no extra hardw
 "Hey Google" -> Sinric Pro -> this app on the phone -> Bluetooth advertisement -> light
 
 ## What works
-On/off, brightness (10-100%), warm to cool, and the separate ring light.
+- **OnePlus version** (`sh app/build.sh`): a Bluetooth ceiling light and its ring light. On/off,
+  brightness (10-100%), warm to cool.
+- **Pixel version** (`sh app/build.sh pixel`): a Bluetooth ceiling light and a Tapo L535 bulb on the
+  local network (KLAP v2), each controlled on its own, plus "both on/off" and "match colour".
+  The Tapo needs **Third-Party Compatibility** switched on in the Tapo app (it makes new firmware
+  use KLAP instead of TPAP). The TP-Link login is typed into the app on the phone and never stored
+  in this repo or in the APK.
 
 ## Build
 Needs Windows with Git Bash, JDK 17 and the Android SDK (build-tools 34.0.0, android-34).
 
-1. Copy `secrets.example.properties` to `secrets.properties` and fill in your Sinric Pro values
+1. Copy `secrets.example.properties` to `secrets.properties` (or `secrets.pixel.properties` for the
+   Pixel version, which also takes `LAMP_ID`, `LAMP_INDEX`, `TAPO_IP`, `MIXING` and `SWAP_CHANNELS`)
+   and fill in your Sinric Pro values
    (a Smart Light device, optionally a Switch device for the ring, App Key and App Secret).
 2. `sh app/build.sh`
 3. `adb install -r app/build/lamp.apk`

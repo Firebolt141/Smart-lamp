@@ -4,4 +4,9 @@
     <item name="ring_id" type="id"/>
     <item name="app_key" type="id"/>
     <item name="app_secret" type="id"/>
+    <item name="tapo_host" type="id"/>
+    <item name="warm_k" type="id"/>
+    <item name="cool_k" type="id"/>
+    <item name="tapo_email" type="id"/>
+    <item name="tapo_pass" type="id"/>
 </resources>

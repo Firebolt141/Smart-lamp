@@ -18,6 +18,9 @@ public class LampState {
     private int brightness = 100;
     private int kelvin = 4600;
     private boolean ringOn;
+    /* Optional accurate mixing: the two LED colours blended in mireds (1,000,000 / kelvin). */
+    private boolean accurate;
+    private int warmK = WARMEST_K, coolK = COOLEST_K;
 
     public LampState(Output output) {
         this.output = output;
@@ -72,14 +75,38 @@ public class LampState {
         applyLevels();
     }
 
+    /**
+     * Sets how colour temperature becomes warm and cool LED levels. With accurate mixing
+     * the lamp's real warmest and coolest LED temperatures are blended the way eyes see it.
+     */
+    public synchronized void configureMixing(boolean accurate, int warm, int cool) {
+        this.accurate = accurate;
+        if (warm > 1000 && cool > warm) {
+            warmK = warm;
+            coolK = cool;
+        }
+    }
+
+    /** Warm and cool LED levels, 0 to 255, for a temperature and brightness. */
+    public synchronized int[] levels(int kelvin, int brightnessPercent) {
+        double level = brightnessPercent * 255 / 100.0;
+        if (accurate) {
+            double mired = 1e6 / Math.max(warmK, Math.min(coolK, kelvin));
+            double cool = (1e6 / warmK - mired) / (1e6 / warmK - 1e6 / coolK); // 0 warm .. 1 cool
+            double warmLevel = cool <= 0.5 ? 1 : (1 - cool) / cool;
+            double coolLevel = cool >= 0.5 ? 1 : cool / (1 - cool);
+            return new int[] {(int) Math.round(level * warmLevel), (int) Math.round(level * coolLevel)};
+        }
+        double coolness = (double) (kelvin - WARMEST_K) / (COOLEST_K - WARMEST_K);
+        /* In the middle both sets of LEDs are fully on, as LampSmart's neutral preset does. */
+        return new int[] {(int) (level * Math.min(1, 2 * (1 - coolness))),
+                (int) (level * Math.min(1, 2 * coolness))};
+    }
+
     private void applyLevels() {
         if (!on) setPower(true);
-        double coolness = (double) (kelvin - WARMEST_K) / (COOLEST_K - WARMEST_K);
-        double level = brightness * 255 / 100.0;
-        /* In the middle both sets of LEDs are fully on, as LampSmart's neutral preset does. */
-        int cool = (int) (level * Math.min(1, 2 * coolness));
-        int warm = (int) (level * Math.min(1, 2 * (1 - coolness)));
-        output.send(Lamp.DIM, cool, warm);
+        int[] mix = levels(kelvin, brightness);
+        output.send(Lamp.DIM, mix[1], mix[0]);
     }
 
     private static int clamp(int value, int low, int high) {

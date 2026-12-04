@@ -12,7 +12,7 @@ public class LampTest {
             int cmd = Integer.parseInt(f[1]), cold = Integer.parseInt(f[2]),
                 warm = Integer.parseInt(f[3]), tx = Integer.parseInt(f[4]),
                 seed = Integer.parseInt(f[5]);
-            Lamp.groupIndex = Integer.parseInt(f[7]);
+            Lamp.configure(f[8], Integer.parseInt(f[7]));
             byte[] packet = f[0].equals("v3")
                 ? Lamp.v3(cmd, cold, warm, tx, seed)
                 : Lamp.v1a(cmd, cold, warm, tx, seed);
